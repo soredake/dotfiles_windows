@@ -1,31 +1,97 @@
 # https://git-scm.com/docs/git-config
 # https://github.com/git-for-windows/git/blob/main/Documentation/config/core.adoc
 [help]
-  autocorrect = true
+	autocorrect = true
 [diff]
-  algorithm = histogram
-  renames = copies
+	algorithm = histogram
+	renames = copies
 [user]
-  name = soredake
-  email = 5204968+soredake@users.noreply.github.com
+	name = soredake
+	email = 5204968+soredake@users.noreply.github.com
 [push]
-  autoSetupRemote = true
+	autoSetupRemote = true
 [pull]
-  rebase = true
+	rebase = true
 [advice]
-  statusUoption = false
+	statusUoption = false
 # https://runestone.academy/ns/books/published/opensource/sec_git_getting_started.html
 # https://docs.github.com/en/get-started/git-basics/associating-text-editors-with-git#using-visual-studio-code-as-your-editor
 [core]
-  editor = code --new-window --wait
-  symlinks = true
+	editor = code --new-window --wait
+	fsmonitor = true
+	untrackedCache = true
+[feature]
+	manyFiles = true
+	experimental = true
 # https://code.visualstudio.com/docs/sourcecontrol/merge-conflicts#_configure-vs-code-as-default-merge-tool
 # https://code.visualstudio.com/docs/getstarted/tips-and-tricks#_set-vs-code-as-default-merge-tool
 [merge]
-  tool = vscode
+	tool = vscode
 [mergetool "vscode"]
-  cmd = code --wait $MERGED
+	cmd = code --wait $MERGED
 [diff]
-  tool = vscode
+	tool = vscode
 [difftool "vscode"]
-  cmd = code --wait --diff $LOCAL $REMOTE
+	cmd = code --wait --diff $LOCAL $REMOTE
+[scalar]
+	repo = C:/Users/ruruo/git/Jorman-Scripts
+	repo = C:/Users/ruruo/git/Vortex_Fallout76
+	repo = C:/Users/ruruo/git/bookmarks-organizer-fork
+	repo = C:/Users/ruruo/git/decluttarr
+	repo = C:/Users/ruruo/git/dotfiles_oracle
+	repo = C:/Users/ruruo/git/dotfiles_termux
+	repo = C:/Users/ruruo/git/dotfiles_windows
+	repo = C:/Users/ruruo/git/gallery-dl
+	repo = C:/Users/ruruo/git/mon16r8
+	repo = C:/Users/ruruo/git/mpv2winget
+	repo = C:/Users/ruruo/git/old
+	repo = C:/Users/ruruo/git/qBittorrent
+	repo = C:/Users/ruruo/git/revanced-patched-apks
+	repo = C:/Users/ruruo/git/syncplay
+	repo = C:/Users/ruruo/git/syncthingtray
+	repo = C:/Users/ruruo/git/torokoshka-scoop
+	repo = C:/Users/ruruo/git/trakt-scrobbler
+	repo = C:/Users/ruruo/git/mpv
+	repo = C:/Users/ruruo/git/posh-git
+	repo = C:/Users/ruruo/git/winget-pkgs
+[maintenance]
+	repo = C:/Users/ruruo/git/Jorman-Scripts
+	repo = C:/Users/ruruo/git/Vortex_Fallout76
+	repo = C:/Users/ruruo/git/bookmarks-organizer-fork
+	repo = C:/Users/ruruo/git/decluttarr
+	repo = C:/Users/ruruo/git/dotfiles_oracle
+	repo = C:/Users/ruruo/git/dotfiles_termux
+	repo = C:/Users/ruruo/git/dotfiles_windows
+	repo = C:/Users/ruruo/git/gallery-dl
+	repo = C:/Users/ruruo/git/mon16r8
+	repo = C:/Users/ruruo/git/mpv2winget
+	repo = C:/Users/ruruo/git/old
+	repo = C:/Users/ruruo/git/qBittorrent
+	repo = C:/Users/ruruo/git/revanced-patched-apks
+	repo = C:/Users/ruruo/git/syncplay
+	repo = C:/Users/ruruo/git/syncthingtray
+	repo = C:/Users/ruruo/git/torokoshka-scoop
+	repo = C:/Users/ruruo/git/trakt-scrobbler
+	repo = C:/Users/ruruo/git/mpv
+	repo = C:/Users/ruruo/git/posh-git
+	repo = C:/Users/ruruo/git/winget-pkgs
+[alias]
+	co = checkout
+	test-4cb3053c-3c8c-47a7-8a3f-aa5ec2bda3a0 = config
+	test-d2d0080a-c958-4941-b4e2-67369136c1ea = config
+	test-d67894d5-9c3b-43b5-b7b1-52b25c6189cb = config
+	test-91212a4a-064b-4305-b496-9a7d6714226b = config
+	test-235cf16d-831c-4c44-a963-39455a5026a3 = config
+	test-344262ed-5633-4fac-acde-b4de48ba8642 = config
+	test-9fc17532-13a5-4222-8206-9cf79c685e86 = config
+	test-5f47667b-811b-4629-baae-2c0ba28c8897 = config
+	test-4c401954-2f4e-42ae-9ad7-b1f799d025b7 = config
+	test-bf8b6430-470c-4fba-903f-939357c22032 = config
+	test-dfc073dc-a0fc-4e2e-9323-f317c529a5b5 = config
+	test-c95780a6-16f4-4b58-903e-b78a281912a9 = config
+[credential "https://github.com"]
+	helper = 
+	helper = !'C:\\Program Files\\GitHub CLI\\gh.exe' auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !'C:\\Program Files\\GitHub CLI\\gh.exe' auth git-credential
