@@ -2,7 +2,6 @@
 # Installing software
 sudo apt update
 sudo DEBIAN_FRONTEND=noninteractive apt upgrade -y
-# TODO: uv https://github.com/astral-sh/uv/issues/13640
 sudo DEBIAN_FRONTEND=noninteractive apt install -y pipx fish tmux jq htop
 
 # Creating bin dir for user binaries
