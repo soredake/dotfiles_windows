@@ -10,7 +10,7 @@ if (Test-Path $env:repository\setup.ps1 -PathType Leaf -and (Get-Command git -Er
 # Git and PowerShellCore installation
 # NOTE: git - https://github.com/git-for-windows/build-extra/pull/665
 # pwsh will be included in future windows releases https://github.com/PowerShell/PowerShell/issues/27565
-winget install -h --accept-package-agreements --accept-source-agreements 9mz1snwt0n5d Git.Git
+winget install -h --accept-package-agreements --accept-source-agreements 9mz1snwt0n5d Microsoft.Git
 
 # Refresh env so git will be present in PATH
 # NOTE: no longer needed when using pwsh https://github.com/microsoft/winget-cli/issues/549#issuecomment-4138950687
