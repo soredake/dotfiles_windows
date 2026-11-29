@@ -16,6 +16,10 @@
             "id": "User.paste"
         },
         {
+            "command": "find",
+            "id": "User.find"
+        },
+        {
             "command":
             {
                 "action": "splitPane",
@@ -23,10 +27,6 @@
                 "splitMode": "duplicate"
             },
             "id": "User.splitPane.A6751878"
-        },
-        {
-            "command": "find",
-            "id": "User.find"
         }
     ],
     "copyOnSelect": false,
@@ -34,12 +34,12 @@
     "keybindings":
     [
         {
-            "id": "User.paste",
-            "keys": "ctrl+shift+v"
-        },
-        {
             "id": "User.copy.644BA8F2",
             "keys": "ctrl+c"
+        },
+        {
+            "id": "User.paste",
+            "keys": "ctrl+shift+v"
         },
         {
             "id": "User.find",
@@ -127,6 +127,30 @@
                 "guid": "{81a66bd7-7354-54f3-b01c-3933409cc815}",
                 "hidden": false,
                 "name": "Developer PowerShell for VS 2022",
+                "source": "Windows.Terminal.VisualStudio"
+            },
+            {
+                "guid": "{72ffe5ea-2267-5559-b464-ea3f41417ca1}",
+                "hidden": false,
+                "name": "GitHub Copilot",
+                "source": "IntelligentTerminal.AgentProfiles"
+            },
+            {
+                "guid": "{c463268b-2056-5842-bed6-8bef21b31cbe}",
+                "hidden": false,
+                "name": "Codex",
+                "source": "IntelligentTerminal.AgentProfiles"
+            },
+            {
+                "guid": "{61745e32-5333-51b4-a06e-8286ea8b06a6}",
+                "hidden": false,
+                "name": "Developer Command Prompt for VS 18",
+                "source": "Windows.Terminal.VisualStudio"
+            },
+            {
+                "guid": "{bbcf4970-b22b-53f4-8430-c2c7363a5fc8}",
+                "hidden": false,
+                "name": "Developer PowerShell for VS 18",
                 "source": "Windows.Terminal.VisualStudio"
             }
         ]
