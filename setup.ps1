@@ -1,4 +1,4 @@
-# Install PowerShell modules early to avoid https://github.com/badrelmers/RefrEnv/issues/9
+# Install PowerShell modules
 # https://github.com/ralish/PSDotFiles
 # https://github.com/RaphGL/tuckr https://github.com/RaphGL/Tuckr/issues/92
 Set-PSRepository -Name 'PSGallery' -InstallationPolicy Trusted
@@ -7,32 +7,44 @@ Install-Module -Name posh-git
 
 # Installing my scoop and packages from it
 irm get.scoop.sh | iex
-'extras', 'games' | % { scoop bucket add $_ }
+'extras', 'games', 'versions' | % { scoop bucket add $_ }
 scoop bucket add bash "https://github.com/scillidan/scoop-bash"
-scoop bucket add TXG0Fk3_Asterism "https://github.com/TXG0Fk3/Asterism"
+scoop bucket add scillidan_scoop-bash "https://github.com/scillidan/scoop-bash"
 scoop bucket add torokoshka-scoop "https://github.com/soredake/torokoshka-scoop"
 # FFmpeg: workaround for https://github.com/microsoft/winget-cli/issues/3601 https://stackoverflow.com/questions/34491244/environment-variable-is-too-large-on-windows-10
-scoop install refrenv bray-terminal syncthingtray windows-maintenance-tool
+scoop install refrenv bray-terminal syncthingtray windows-maintenance-tool magpie-ai-latest
 scoop hold syncthingtray
 
 # Developer Mode is needed to create symlinks without admin rights
 # NOTE: https://github.com/microsoft/winget-cli/issues/3601 https://github.com/microsoft/winget-cli/issues/361
 gsudo reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" /t REG_DWORD /f /v "AllowDevelopmentWithoutDevLicense" /d "1"
 
+# Enable gsudo caching
+gsudo config CacheMode Auto
+
 # Installing software
 # TODO: winget is not installing fonts to $env:LOCALAPPDATA\Microsoft\Windows\Fonts, report
 # https://github.com/microsoft/winget-cli/pull/6619
 #winget source add --name winget-extras --type Microsoft.PreIndexed.Package --arg "https://winget.tplant.com.au/cache"
 #winget install --force -h hack-nerd-font
-winget install --no-upgrade -h --accept-package-agreements --accept-source-agreements --exact office WingetPathUpdater gsudo Stacher.Stacher yt-dlp-nightly Microsoft.Coreutils StefanSundin.Superf4 ente-auth openhashtab ayugram BillStewart.SyncthingWindowsSetup LocalSend.LocalSend topgrade-rs.topgrade uv telegram lycheeverse.lychee yt-dlp.FFmpeg itch.io taiga nomacs.nomacs dupeguru Bitwarden.Bitwarden file-converter openrgb google-play-games unifiedremote sandboxie-classic Mozilla.Firefox NTKERNEL.WireSockVPNClient Chocolatey.Chocolatey steam Ryochan7.DS4Windows AppWork.JDownloader google-drive gog Ollama.Ollama ggml.llamacpp wiztree mikf.gallery-dl eaapp protonvpn msedgeredirect afterburner rivatuner bcuninstaller everything shixinhuang99.Czkawka.Tauri.FFmpeg MoonshotAI.Kimi MiniMax.MiniMaxCode RamenSoftware.Windhawk ente-photos quickshare PowerSoftware.AnyBurn shinchiro.mpv Xanashi.Icaros ZhipuAI.ZCode HermannSchinagl.LinkShellExtension parsec codex volumelock syncplay warp Stretchly.Stretchly PSerban93.Achievements xp8k0hkjfrxgck 9nmqc2ssjx24 9n8g7tscl18r 9pm9dfqrdh3f xpfftq032ptphf 9p6k58ths811 xp99vr1bpsbqj2 xpfm11z0w10r7g xp8jrf5sxv03zm xpdp2qw12dfsfk xpdccppsk2xpqw xpdnx7g06blh2g 9nvjqjbdkn97 9nc73mjwhsww xpdc2rh70k22mn 9p8ltpgcbzxd 9plm9xgg6vks 9pmz94127m4g xpfm5p5kdwf0jp xp89dcgq3k6vld 9p4clt2rj1rs 9pc2t04g3v9c 9p78l5zxh06d qBittorrent.qBittorrent
+winget install --no-upgrade -h --accept-package-agreements --accept-source-agreements --exact office WingetPathUpdater gsudo Stacher.Stacher yt-dlp-nightly Microsoft.Coreutils StefanSundin.Superf4 ente-auth openhashtab ayugram BillStewart.SyncthingWindowsSetup LocalSend.LocalSend topgrade-rs.topgrade uv telegram lycheeverse.lychee yt-dlp.FFmpeg itch.io taiga nomacs.nomacs dupeguru file-converter openrgb google-play-games unifiedremote sandboxie-classic Mozilla.Firefox NTKERNEL.WireSockVPNClient Chocolatey.Chocolatey steam AppWork.JDownloader google-drive gog Ollama.Ollama OpenChamber.OpenChamber Google.AntigravityCLI copilot wiztree mikf.gallery-dl eaapp protonvpn msedgeredirect afterburner rivatuner bcuninstaller everything shixinhuang99.Czkawka.Tauri.FFmpeg MoonshotAI.Kimi MiniMax.MiniMaxCode RamenSoftware.Windhawk ente-photos quickshare opencode-desktop Anysphere.Cursor PowerSoftware.AnyBurn shinchiro.mpv Xanashi.Icaros ZhipuAI.ZCode HermannSchinagl.LinkShellExtension parsec codex volumelock syncplay warp DeepSeek.DeepSeekHarnessDesktop Stretchly.Stretchly gh PSerban93.Achievements qBittorrent.qBittorrent vscode xp8k0hkjfrxgck 9nmqc2ssjx24 9n8g7tscl18r 9pm9dfqrdh3f xpfftq032ptphf 9p6k58ths811 9PPPSM6Q21Q6 xpfm11z0w10r7g xp8jrf5sxv03zm xpdp2qw12dfsfk xpdccppsk2xpqw xpdnx7g06blh2g 9nvjqjbdkn97 9nc73mjwhsww xpdc2rh70k22mn 9p8ltpgcbzxd 9plm9xgg6vks 9pmz94127m4g xpfm5p5kdwf0jp xp89dcgq3k6vld 9p4clt2rj1rs 9pc2t04g3v9c 9p78l5zxh06d 9PJSDV0VPK04
+
+# https://github.com/SimoneAvogadro/android-reverse-engineering-skill
+winget install --no-upgrade -h --accept-package-agreements --accept-source-agreements --exact EclipseAdoptium.Temurin.27.JDK Skylot.jadx
+
+# https://rea.tools/get-started/#agent
+npx rea-agents@latest setup --all-detected --yes
 
 # Interactive tor browser installation
 # NOTE: install silently when https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/issues/41138 is implemented
+# TODO: implement this
 winget install --no-upgrade --interactive --accept-package-agreements --accept-source-agreements --exact TorProject.TorBrowser
 
-# https://github.com/microsoft/winget-pkgs/issues/106091 https://github.com/microsoft/vscode/issues/134470
-# https://github.com/microsoft/vscode/blob/9d43b0751c91c909eee74ea96f765b1765487d7f/build/win32/code.iss#L81-L88
-winget install --no-upgrade -h --accept-package-agreements --accept-source-agreements vscode --custom "/mergetasks='!runcode,addcontextmenufiles,addcontextmenufolders,associatewithfiles,addtopath'"
+# magpie
+npm install -g free-pi-cli@latest
+winget install --id rtk-ai.rtk --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity # does not support opencode or openchamber TODO: https://github.com/rtk-ai/rtk#works-in-your-agent
+rtk init -g --opencode --auto-patch
+npm install -g billion-context
 
 # https://github.com/SpotX-Official/SpotX
 iex "& { $(iwr -useb 'https://raw.githubusercontent.com/SpotX-Official/SpotX/refs/heads/main/run.ps1') } -confirm_spoti_recomended_over -confirm_uninstall_ms_spoti -new_theme -topsearchbar -newFullscreenMode -podcasts_on -block_update_on -cache_limit 5000 -defender_exclusions_off"
@@ -40,33 +52,39 @@ iex "& { $(iwr -useb 'https://raw.githubusercontent.com/SpotX-Official/SpotX/ref
 # Chocolatey stuff
 # https://github.com/shinchiro/mpv-winbuild-cmake/issues/317
 # https://github.com/shinchiro/mpv-winbuild-cmake/issues/793
-# https://github.com/mpv-player/mpv/issues/17121
 # Moved to winget's shinchiro.mpv
 # gsudo choco install -y mpvio.install
 
+# gh extensions
+gh extension install seachicken/gh-poi
+
 # Local models
 ollama pull nomic-embed-text
-ollama pull gemma4:31b-cloud
-ollama pull nemotron-3-ultra:cloud
+
+# https://opencode.ai/product/browse
+& ([ScriptBlock]::Create((irm "https://opencode.ai/browse/install.ps1"))) --agent none
+browse install -a opencode claude claude-desktop cursor codex vscode antigravity dsh copilot grok
+
+# https://github.com/Dicklesworthstone/destructive_command_guard
+& ([ScriptBlock]::Create((irm "https://raw.githubusercontent.com/Dicklesworthstone/destructive_command_guard/refs/heads/main/install.ps1"))) -EasyMode -Verify
+dcg install
+dcg install --opencode
+dcg install --agy
+dcg install --grok
 
 # Installing Hack font
 # https://github.com/microsoft/winget-pkgs/issues/17547
+# NOTE: win+r `conhost cmd`
 oh-my-posh font install hack
 
 # Installing python tools packages
-# 'git+https://github.com/arecarn/dploy.git'
-# 'git+https://github.com/iamkroot/trakt-scrobbler.git'
-# 'trakt-scrobbler', 'dploy' | % { uv tool install $_ }
-'shiradl' | % { uv tool install --managed-python $_ }
+'shiradl', 'dploy' | % { uv tool install --managed-python $_ }
 # https://github.com/iamkroot/trakt-scrobbler/issues/354
 # uv tool install --managed-python --prerelease allow trakt-scrobbler
-# uv tool install --managed-python 'git+https://github.com/iamkroot/trakt-scrobbler'
-uv tool install --managed-python 'git+https://github.com/soredake/trakt-scrobbler@master'
-# https://github.com/arecarn/dploy/pull/42
-uv tool install --managed-python 'git+https://github.com/arecarn/dploy.git'
+uv tool install --managed-python 'git+https://github.com/soredake/trakt-scrobbler@fix/mpv-retry-logic'
 
 # Add uv bin dir to PATH
-# TODO: request env refresh in powershell
+# https://github.com/PowerShell/PowerShell/issues/28458
 uv tool update-shell
 
 # Refreshing PATH env
@@ -74,9 +92,6 @@ uv tool update-shell
 refrenv.ps1
 
 # Dotfiles preparations
-# https://github.com/arecarn/dploy/issues/8
-# NOTE: not needed after https://github.com/arecarn/dploy/pull/42
-#New-Item -Path $env:APPDATA\trakt-scrobbler, $env:APPDATA\mpv\scripts -ItemType Directory -Force | Out-Null
 # https://github.com/microsoft/terminal/issues/2933 https://github.com/microsoft/terminal/issues/14730 https://github.com/microsoft/terminal/issues/17455
 Remove-Item -Path $env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json; New-Item -ItemType SymbolicLink -Path $env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json -Target $HOME\git\dotfiles_windows\dotfiles\AppData\Local\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json
 # https://github.com/microsoft/intelligent-terminal
@@ -86,8 +101,6 @@ gsudo dploy stow --no-folding $HOME\git\dotfiles_windows\dotfiles $HOME
 
 # mpv plugins installation
 curl -L --create-dirs --remote-name-all --output-dir $env:APPDATA\mpv\scripts "https://codeberg.org/jouni/mpv_sponsorblock_minimal/raw/branch/master/sponsorblock_minimal.lua" "https://raw.githubusercontent.com/zenwarr/mpv-config/master/scripts/russian-layout-bindings.lua" "https://github.com/CogentRedTester/mpv-sub-select/raw/master/sub-select.lua" "https://raw.githubusercontent.com/d87/mpv-persist-properties/master/persist-properties.lua"
-# TODO: rename script upstream to reload.lua
-curl -L --create-dirs --remote-name-all --output $env:APPDATA\mpv\scripts\reload.lua "https://raw.githubusercontent.com/4e6/mpv-reload/refs/heads/master/main.lua"
 
 # Misc
 trakts autostart enable

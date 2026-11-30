@@ -2,8 +2,11 @@
 $documentsPath = [Environment]::GetFolderPath('MyDocuments')
 
 # https://github.com/PowerShell/PowerShell/issues/15552
-Import-Module -Name (Get-ChildItem $documentsPath\PowerShell\Modules)
-oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH\pure.omp.json" | Invoke-Expression
+# Import-Module -Name (Get-ChildItem $documentsPath\PowerShell\Modules)
+Import-Module -Name C:\Users\ruruo\git\posh-git\src\posh-git.psd1
+
+$env:POSH_STREAMING = 100
+oh-my-posh init pwsh --config "pure" | Invoke-Expression
 
 # No more cursor blinking https://github.com/microsoft/terminal/issues/1379#issuecomment-821825557 https://github.com/fish-shell/fish-shell/issues/3741#issuecomment-273209823 https://github.com/microsoft/terminal/issues/1379
 Write-Output "`e[6 q"
@@ -19,6 +22,48 @@ function hypervisorboot_toggle {
     Write-Output "Disabling Hyper-V..."
     gsudo bcdedit /set hypervisorlaunchtype off
   }
+}
+
+function Register-ScalarRepo {
+  [CmdletBinding()]
+  param (
+    [Parameter(Position = 0, HelpMessage = "The root directory to scan for Git repositories.")]
+    [string]$Path = "~/git"
+  )
+
+  # Check if the target directory exists
+  if (-not (Test-Path -Path $Path)) {
+    Write-Error "The specified path '$Path' does not exist."
+    return
+  }
+
+  $resolvedPath = Resolve-Path -Path $Path
+
+  Write-Host "Scanning for Git repositories in '$resolvedPath'..." -ForegroundColor Green
+
+  # Find all '.git' directories recursively. 
+  # -Force is required to see hidden directories like .git
+  Get-ChildItem -Path $resolvedPath -Directory -Recurse -Filter '.git' -Force | ForEach-Object {
+    $repoRoot = $_.Parent.FullName
+
+    Write-Host "Registering: $repoRoot" -ForegroundColor Cyan
+
+    # Push-Location safely changes the directory and remembers the previous one
+    Push-Location -Path $repoRoot
+    try {
+      # Execute scalar register in the repository root
+      & scalar register
+    }
+    catch {
+      Write-Warning "Failed to register '$repoRoot'. Error: $_"
+    }
+    finally {
+      # Always return to the previous directory, even if an error occurs
+      Pop-Location
+    }
+  }
+
+  Write-Host "Scan complete." -ForegroundColor Green
 }
 
 function YoutubeMarkWatched { yt-dlp --skip-download --mark-watched --cookies-from-browser=firefox $args }
@@ -37,7 +82,7 @@ function AddqBittorrentTrackers {
 }
 
 # Mirroring linux shells bindings and completion menu
-# TODO: try upstreaming to psreadline repo
+# https://github.com/PowerShell/PSReadLine/issues/5240
 Set-PSReadlineKeyHandler -Key Ctrl+a -Function BeginningOfLine
 Set-PSReadlineKeyHandler -Key Ctrl+e -Function EndOfLine
 # https://dev.to/ofhouse/add-a-bash-like-autocomplete-to-your-powershell-4257
@@ -55,3 +100,4 @@ Set-PSReadLineKeyHandler -Key DownArrow -ScriptBlock {
 # Direct paste keybinding
 Set-PSReadLineKeyHandler -Key 'Ctrl+V' -Function Paste
 Set-PSReadLineKeyHandler -Key 'Ctrl+М' -Function Paste
+
