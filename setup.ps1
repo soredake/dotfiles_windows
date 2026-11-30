@@ -58,6 +58,9 @@ iex "& { $(iwr -useb 'https://raw.githubusercontent.com/SpotX-Official/SpotX/ref
 # gh extensions
 gh extension install seachicken/gh-poi
 
+# Install skills
+.\skills.ps1
+
 # Local models
 ollama pull nomic-embed-text
 
