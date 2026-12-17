@@ -12,7 +12,7 @@ scoop bucket add bash "https://github.com/scillidan/scoop-bash"
 scoop bucket add scillidan_scoop-bash "https://github.com/scillidan/scoop-bash"
 scoop bucket add torokoshka-scoop "https://github.com/soredake/torokoshka-scoop"
 # FFmpeg: workaround for https://github.com/microsoft/winget-cli/issues/3601 https://stackoverflow.com/questions/34491244/environment-variable-is-too-large-on-windows-10
-scoop install refrenv bray-terminal syncthingtray windows-maintenance-tool magpie-ai-latest
+scoop install refrenv bray-terminal syncthingtray windows-maintenance-tool magpie-ai-latest magpie-ai-cli-latest
 scoop hold syncthingtray
 
 # Developer Mode is needed to create symlinks without admin rights
@@ -27,13 +27,13 @@ gsudo config CacheMode Auto
 # https://github.com/microsoft/winget-cli/pull/6619
 #winget source add --name winget-extras --type Microsoft.PreIndexed.Package --arg "https://winget.tplant.com.au/cache"
 #winget install --force -h hack-nerd-font
-winget install --no-upgrade -h --accept-package-agreements --accept-source-agreements --exact office WingetPathUpdater gsudo Stacher.Stacher yt-dlp-nightly Microsoft.Coreutils StefanSundin.Superf4 ente-auth openhashtab ayugram BillStewart.SyncthingWindowsSetup LocalSend.LocalSend topgrade-rs.topgrade uv telegram lycheeverse.lychee yt-dlp.FFmpeg itch.io taiga nomacs.nomacs dupeguru file-converter openrgb google-play-games unifiedremote sandboxie-classic Mozilla.Firefox NTKERNEL.WireSockVPNClient Chocolatey.Chocolatey steam AppWork.JDownloader google-drive gog Ollama.Ollama OpenChamber.OpenChamber Google.AntigravityCLI copilot wiztree mikf.gallery-dl eaapp protonvpn msedgeredirect afterburner rivatuner bcuninstaller everything shixinhuang99.Czkawka.Tauri.FFmpeg MoonshotAI.Kimi MiniMax.MiniMaxCode RamenSoftware.Windhawk ente-photos quickshare opencode-desktop Anysphere.Cursor PowerSoftware.AnyBurn shinchiro.mpv Xanashi.Icaros ZhipuAI.ZCode HermannSchinagl.LinkShellExtension parsec codex volumelock syncplay warp DeepSeek.DeepSeekHarnessDesktop Stretchly.Stretchly gh PSerban93.Achievements qBittorrent.qBittorrent vscode xp8k0hkjfrxgck 9nmqc2ssjx24 9n8g7tscl18r 9pm9dfqrdh3f xpfftq032ptphf 9p6k58ths811 9PPPSM6Q21Q6 xpfm11z0w10r7g xp8jrf5sxv03zm xpdp2qw12dfsfk xpdccppsk2xpqw xpdnx7g06blh2g 9nvjqjbdkn97 9nc73mjwhsww xpdc2rh70k22mn 9p8ltpgcbzxd 9plm9xgg6vks 9pmz94127m4g xpfm5p5kdwf0jp xp89dcgq3k6vld 9p4clt2rj1rs 9pc2t04g3v9c 9p78l5zxh06d 9PJSDV0VPK04
+winget install --no-upgrade -h --accept-package-agreements --accept-source-agreements --exact office WingetPathUpdater gsudo Stacher.Stacher yt-dlp-nightly Microsoft.Coreutils StefanSundin.Superf4 ente-auth openhashtab ayugram BillStewart.SyncthingWindowsSetup LocalSend.LocalSend topgrade-rs.topgrade uv telegram lycheeverse.lychee yt-dlp.FFmpeg itch.io taiga nomacs.nomacs dupeguru file-converter openrgb google-play-games unifiedremote sandboxie-classic Mozilla.Firefox NTKERNEL.WireSockVPNClient Chocolatey.Chocolatey steam AppWork.JDownloader google-drive gog Ollama.Ollama OpenChamber.OpenChamber Google.Antigravity copilot wiztree eaapp protonvpn msedgeredirect afterburner rivatuner bcuninstaller everything shixinhuang99.Czkawka.Tauri.FFmpeg MoonshotAI.Kimi MiniMax.MiniMaxCode RamenSoftware.Windhawk ente-photos quickshare opencode-desktop Anysphere.Cursor PowerSoftware.AnyBurn shinchiro.mpv Xanashi.Icaros ZhipuAI.ZCode HermannSchinagl.LinkShellExtension parsec codex volumelock syncplay warp DeepSeek.DeepSeekHarnessDesktop Stretchly.Stretchly gh PSerban93.Achievements qBittorrent.qBittorrent vscode xp8k0hkjfrxgck 9nmqc2ssjx24 9n8g7tscl18r 9pm9dfqrdh3f xpfftq032ptphf 9p6k58ths811 9PPPSM6Q21Q6 xpfm11z0w10r7g xp8jrf5sxv03zm xpdp2qw12dfsfk xpdccppsk2xpqw xpdnx7g06blh2g 9nvjqjbdkn97 9nc73mjwhsww xpdc2rh70k22mn 9p8ltpgcbzxd 9plm9xgg6vks 9pmz94127m4g xpfm5p5kdwf0jp xp89dcgq3k6vld 9p4clt2rj1rs 9pc2t04g3v9c 9p78l5zxh06d 9PJSDV0VPK04
 
 # https://github.com/SimoneAvogadro/android-reverse-engineering-skill
 winget install --no-upgrade -h --accept-package-agreements --accept-source-agreements --exact EclipseAdoptium.Temurin.27.JDK Skylot.jadx
 
 # https://rea.tools/get-started/#agent
-npx rea-agents@latest setup --all-detected --yes
+npx rea-agents@latest setup --all-detected --yes # TODO: still asks for a confirmation
 
 # Interactive tor browser installation
 # NOTE: install silently when https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/issues/41138 is implemented
@@ -41,9 +41,8 @@ npx rea-agents@latest setup --all-detected --yes
 winget install --no-upgrade --interactive --accept-package-agreements --accept-source-agreements --exact TorProject.TorBrowser
 
 # magpie
-npm install -g free-pi-cli@latest
-winget install --id rtk-ai.rtk --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity # does not support opencode or openchamber TODO: https://github.com/rtk-ai/rtk#works-in-your-agent
-rtk init -g --opencode --auto-patch
+winget install --no-upgrade -h --accept-package-agreements --accept-source-agreements --exact rtk-ai.rtk
+rtk init -g --opencode --auto-patch # TODO: asks about telemetry
 npm install -g billion-context
 
 # https://github.com/SpotX-Official/SpotX
@@ -68,8 +67,13 @@ ollama pull nomic-embed-text
 & ([ScriptBlock]::Create((irm "https://opencode.ai/browse/install.ps1"))) --agent none
 browse install -a opencode claude claude-desktop cursor codex vscode antigravity dsh copilot grok
 
+# https://github.com/Yakap168/magpie-qwen4-qoder-cli
+# npm install -g @qwen-code/qwen-code
+# npm install -g @qwen-code/qwen-code@preview
+irm "https://qwen-code.oss-accelerate.aliyuncs.com/install.ps1" | iex # TODO: remove
+
 # https://github.com/Dicklesworthstone/destructive_command_guard
-& ([ScriptBlock]::Create((irm "https://raw.githubusercontent.com/Dicklesworthstone/destructive_command_guard/refs/heads/main/install.ps1"))) -EasyMode -Verify
+& ([ScriptBlock]::Create((irm "https://raw.githubusercontent.com/Dicklesworthstone/destructive_command_guard/refs/heads/main/install.ps1"))) -EasyMode -Verify # TODO: errors
 dcg install
 dcg install --opencode
 dcg install --agy
@@ -103,7 +107,7 @@ Remove-Item -Path $env:LOCALAPPDATA\Packages\Microsoft.IntelligentTerminal_8weky
 gsudo dploy stow --no-folding $HOME\git\dotfiles_windows\dotfiles $HOME
 
 # mpv plugins installation
-curl -L --create-dirs --remote-name-all --output-dir $env:APPDATA\mpv\scripts "https://codeberg.org/jouni/mpv_sponsorblock_minimal/raw/branch/master/sponsorblock_minimal.lua" "https://raw.githubusercontent.com/zenwarr/mpv-config/master/scripts/russian-layout-bindings.lua" "https://github.com/CogentRedTester/mpv-sub-select/raw/master/sub-select.lua" "https://raw.githubusercontent.com/d87/mpv-persist-properties/master/persist-properties.lua"
+curl -L --create-dirs --remote-name-all --output-dir $env:APPDATA\mpv\scripts "https://codeberg.org/jouni/mpv_sponsorblock_minimal/raw/branch/master/sponsorblock_minimal.lua" "https://raw.githubusercontent.com/zenwarr/mpv-config/master/scripts/russian-layout-bindings.lua" "https://github.com/CogentRedTester/mpv-sub-select/raw/master/sub-select.lua"
 
 # Misc
 trakts autostart enable
@@ -145,3 +149,17 @@ New-Item -ItemType Directory -Force -Path "$HOME/.local/bin" | Out-Null
   -replace 'qbt_port\s*=.*', 'qbt_port = "8080"' `
   -replace 'qbt_username\s*=.*', 'qbt_username = "admin"' `
   -replace 'qbt_password\s*=.*', 'qbt_password = "adminadmin"' | Set-Content "$HOME/.local/bin/AddqBittorrentTrackers.py"
+
+# Temp cleanup task
+Remove-Item -Path "$HOME\Downloads\Sophia*" -Recurse -Force
+gsudo powershell {
+  iwr script.sophia.team -useb | iex
+  . ~\Downloads\Sophia*\Import-TabCompletion.ps1
+  Sophia -Functions "TempTask -Register"
+}
+
+# https://github.com/iHildy/opencode-synced
+opencode plugin add opencode-synced
+
+# Sync AGENTS.md after dotfiles checkout
+.\dotfiles\sync-agents.ps1 -ToConfig

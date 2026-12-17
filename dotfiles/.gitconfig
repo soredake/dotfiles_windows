@@ -77,18 +77,6 @@
 	repo = C:/Users/ruruo/git/winget-pkgs
 [alias]
 	co = checkout
-	test-4cb3053c-3c8c-47a7-8a3f-aa5ec2bda3a0 = config
-	test-d2d0080a-c958-4941-b4e2-67369136c1ea = config
-	test-d67894d5-9c3b-43b5-b7b1-52b25c6189cb = config
-	test-91212a4a-064b-4305-b496-9a7d6714226b = config
-	test-235cf16d-831c-4c44-a963-39455a5026a3 = config
-	test-344262ed-5633-4fac-acde-b4de48ba8642 = config
-	test-9fc17532-13a5-4222-8206-9cf79c685e86 = config
-	test-5f47667b-811b-4629-baae-2c0ba28c8897 = config
-	test-4c401954-2f4e-42ae-9ad7-b1f799d025b7 = config
-	test-bf8b6430-470c-4fba-903f-939357c22032 = config
-	test-dfc073dc-a0fc-4e2e-9323-f317c529a5b5 = config
-	test-c95780a6-16f4-4b58-903e-b78a281912a9 = config
 [credential "https://github.com"]
 	helper = 
 	helper = !'C:\\Program Files\\GitHub CLI\\gh.exe' auth git-credential

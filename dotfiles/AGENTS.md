@@ -5,34 +5,64 @@
 ### Elevation (`gsudo`)
 - **Rule:** When a command needs administrator privileges, elevate that command with [`gsudo`](https://gerardog.github.io/gsudo/docs/usage). Do not use `Start-Process -Verb RunAs`, `runas`, or an unelevated retry.
 - **Usage:** `gsudo [options] {command} [args]` runs one command elevated. `sudo` is the alias created by the installer. Usage reference: https://gerardog.github.io/gsudo/docs/usage
-- **Cache (required):** Before the first `gsudo` command in a task, run `gsudo cache on` so later elevations reuse one UAC prompt. When that work or prompt is finished — success, failure, cancellation, or partial completion — ALWAYS run `gsudo cache off`. Do not leave the cache enabled.
-- **Prefer a single elevated command** over elevating the whole shell. Bare `gsudo` (no command) elevates the current shell and should not be used unless the user asks for an elevated session.
+- **One-off work:** elevate just that one command (`gsudo {command}`). Do not use bare `gsudo` (no command) to elevate the current shell unless the user asks for an elevated session.
+- **Many admin commands → one elevated session:** If you will likely run several commands that need admin rights, do not elevate each one separately. Start one elevated PowerShell with `gsudo pwsh` and run all of those commands inside that session, so the whole batch costs one UAC prompt.
 - **Common options:**
   - `-n` / `--new` — start in a new console and return immediately
   - `-w` / `--wait` — with `--new`, wait until the command exits
   - `--loadProfile` — load the PowerShell user profile for the elevated command
-  - `gsudo status` — show the current user, cache, and console status
+  - `gsudo status` — show the current user and console status
 - Input and output can be piped, for example `gsudo {command} | {filter}`.
-- `gsudo cache on` expects one UAC prompt. Do not put passwords on the command line. Do not use `--system`, `--ti`, or `--user` unless the user explicitly asks to run as SYSTEM, TrustedInstaller, or another account.
+- Do not put passwords on the command line. Do not use `--system`, `--ti`, or `--user` unless the user explicitly asks to run as SYSTEM, TrustedInstaller, or another account.
 - **Example:**
   ```powershell
-  gsudo cache on
   gsudo choco upgrade all -y
-  gsudo cache off
   ```
 
 ### Chocolatey (`choco`)
-- **Rule:** ALWAYS use `gsudo` to elevate `choco` commands.
+- **Rule:** ALWAYS run `choco` commands elevated via `gsudo`.
 - **Context:** Chocolatey requires administrator privileges to install, update, or uninstall packages. Running it without elevation will result in permission errors.
+- **Rule (multi-command work):** Do not spawn one `gsudo choco ...` process per command — each spawn is its own elevation and can prompt again. Start one elevated PowerShell and run all Chocolatey commands there:
+  ```powershell
+  gsudo pwsh -NoLogo
+  # inside the elevated session:
+  choco upgrade all -y
+  choco install git -y
+  # ... any number of commands, one UAC prompt total
+  exit
+  ```
 - **Usage Example:**
   ```powershell
-  # Correct
+  # Single command is fine
   gsudo choco install git -y
-  gsudo choco upgrade all -y
+
+  # Several commands: one elevated session, not one gsudo per command
+  gsudo pwsh -NoLogo
 
   # Incorrect (will fail without admin rights)
   choco install git -y
   ```
+
+### Winget (`winget`)
+- **Rule:** If you encounter error 1603 while doing `winget install`, re-launch the command with `gsudo`.
+- **Context:** `winget` package installations can fail with error 1603 due to lack of administrative privileges. Elevating with `gsudo` resolves this.
+- **Usage Example:**
+  ```powershell
+  gsudo winget install <package>
+  ```
+
+## Skills
+
+Three skills are mandatory on every task. Load them with the skill tool; do not
+work from memory of what they say.
+
+- **`using-agent-skills`** — load first, before any other skill. It routes the
+  task to the right skill and carries the operating behaviours that apply
+  across all of them.
+- **`git-workflow-and-versioning`** — load before the first edit. Every change
+  ends in a commit, so its commit discipline binds every task.
+- **`code-review-and-quality`** — load before the first commit and before
+  declaring any change done. Its five axes are the definition of done here.
 
 ## Foundational Directives
 - **ALWAYS** recursively search the workspace for the following files before initiating or executing any task:

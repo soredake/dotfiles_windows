@@ -3,12 +3,13 @@ $documentsPath = [Environment]::GetFolderPath('MyDocuments')
 
 # https://github.com/PowerShell/PowerShell/issues/15552
 # Import-Module -Name (Get-ChildItem $documentsPath\PowerShell\Modules)
-Import-Module -Name C:\Users\ruruo\git\posh-git\src\posh-git.psd1
+Import-Module -Name C:\Users\ruruo\git\posh-git-fork\src\posh-git.psd1
 
 $env:POSH_STREAMING = 100
 oh-my-posh init pwsh --config "pure" | Invoke-Expression
 
 # No more cursor blinking https://github.com/microsoft/terminal/issues/1379#issuecomment-821825557 https://github.com/fish-shell/fish-shell/issues/3741#issuecomment-273209823 https://github.com/microsoft/terminal/issues/1379
+# TODO: implement this?
 Write-Output "`e[6 q"
 
 # Toggle for hypervisor boot
@@ -41,21 +42,36 @@ function Register-ScalarRepo {
 
   Write-Host "Scanning for Git repositories in '$resolvedPath'..." -ForegroundColor Green
 
+  # 'scalar register' records the worktree in the global 'scalar.repo' config
+  # with forward slashes, e.g. 'C:/Users/ruruo/git/dotfiles_windows'
+  $registeredRepos = @(git config --global --get-all scalar.repo 2>$null)
+  $reconfigured = $false
+
   # Find all '.git' directories recursively. 
   # -Force is required to see hidden directories like .git
   Get-ChildItem -Path $resolvedPath -Directory -Recurse -Filter '.git' -Force | ForEach-Object {
     $repoRoot = $_.Parent.FullName
-
-    Write-Host "Registering: $repoRoot" -ForegroundColor Cyan
+    $repoRootGit = $repoRoot -replace '\\', '/'
 
     # Push-Location safely changes the directory and remembers the previous one
     Push-Location -Path $repoRoot
     try {
-      # Execute scalar register in the repository root
-      & scalar register
+      if ($registeredRepos -contains $repoRootGit) {
+        Write-Host "Already registered: $repoRoot" -ForegroundColor Yellow
+        # Reconfigure registered enlistments once instead of re-registering each
+        if (-not $reconfigured) {
+          & scalar reconfigure --all
+          $reconfigured = $true
+        }
+      }
+      else {
+        Write-Host "Registering: $repoRoot" -ForegroundColor Cyan
+        # Execute scalar register in the repository root
+        & scalar register
+      }
     }
     catch {
-      Write-Warning "Failed to register '$repoRoot'. Error: $_"
+      Write-Warning "Failed to process '$repoRoot'. Error: $_"
     }
     finally {
       # Always return to the previous directory, even if an error occurs

@@ -1,5 +1,5 @@
 {
-    "$help": "https://aka.ms/terminal-documentation",
+    "$help": "https://aka.ms/intelligent-terminal-docs",
     "$schema": "https://aka.ms/terminal-profiles-schema",
     "actions":
     [
@@ -16,10 +16,6 @@
             "id": "User.paste"
         },
         {
-            "command": "find",
-            "id": "User.find"
-        },
-        {
             "command":
             {
                 "action": "splitPane",
@@ -27,19 +23,24 @@
                 "splitMode": "duplicate"
             },
             "id": "User.splitPane.A6751878"
+        },
+        {
+            "command": "find",
+            "id": "User.find"
         }
     ],
     "copyOnSelect": false,
     "defaultProfile": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+    "internal.agentProfileStartingDirectoryMigrationCompleted": true,
     "keybindings":
     [
         {
-            "id": "User.copy.644BA8F2",
-            "keys": "ctrl+c"
-        },
-        {
             "id": "User.paste",
             "keys": "ctrl+shift+v"
+        },
+        {
+            "id": "User.copy.644BA8F2",
+            "keys": "ctrl+c"
         },
         {
             "id": "User.find",
@@ -152,6 +153,23 @@
                 "hidden": false,
                 "name": "Developer PowerShell for VS 18",
                 "source": "Windows.Terminal.VisualStudio"
+            },
+            {
+                "guid": "{fd19208a-412b-4857-8a2d-9ca592b4b16e}",
+                "hidden": true,
+                "name": "Agent Pane"
+            },
+            {
+                "guid": "{78cce479-9de7-57a3-bbaa-2753449d30d7}",
+                "hidden": false,
+                "name": "OpenCode",
+                "source": "IntelligentTerminal.AgentProfiles"
+            },
+            {
+                "guid": "{3c3eb666-5d61-5bc1-89c0-b4b102feda84}",
+                "hidden": false,
+                "name": "Google Antigravity",
+                "source": "IntelligentTerminal.AgentProfiles"
             }
         ]
     },
@@ -181,6 +199,8 @@
             "yellow": "#C4A000"
         }
     ],
+    "sidebarCollapsed": false,
+    "tabLayout": "horizontal",
     "theme": "system",
     "themes": [],
     "useAcrylicInTabRow": false,
