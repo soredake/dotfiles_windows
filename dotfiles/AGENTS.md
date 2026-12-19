@@ -51,6 +51,17 @@
   gsudo winget install <package>
   ```
 
+### Git Cloning
+- **Rule:** Always clone `winget-pkgs` with Scalar using `scalar clone --no-src`.
+- **Branch clone:** Add `--branch <branch> --single-branch` when cloning a specific branch.
+- **Sparse checkout:** After cloning, check out only the needed files with `git sparse-checkout set path/to/needed/files`. See https://git-scm.com/docs/git-sparse-checkout
+- **Usage Example:**
+  ```powershell
+  scalar clone --no-src https://github.com/microsoft/winget-pkgs.git
+  scalar clone --no-src --branch <branch> --single-branch https://github.com/microsoft/winget-pkgs.git
+  git sparse-checkout set path/to/needed/files
+  ```
+
 ## Skills
 
 Three skills are mandatory on every task. Load them with the skill tool; do not
