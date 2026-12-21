@@ -54,6 +54,7 @@
 	repo = C:/Users/ruruo/git/mpv
 	repo = C:/Users/ruruo/git/posh-git
 	repo = C:/Users/ruruo/git/winget-pkgs
+	repo = C:/Users/ruruo/Projects/Default/winget-pkgs-fresh
 [maintenance]
 	repo = C:/Users/ruruo/git/Jorman-Scripts
 	repo = C:/Users/ruruo/git/Vortex_Fallout76
@@ -75,8 +76,11 @@
 	repo = C:/Users/ruruo/git/mpv
 	repo = C:/Users/ruruo/git/posh-git
 	repo = C:/Users/ruruo/git/winget-pkgs
+	repo = C:/Users/ruruo/Projects/Default/winget-pkgs-fresh
 [alias]
 	co = checkout
+	test-01a284b8-3e0c-7a15-9616-487c166a7067 = config
+	test-01a284ba-5758-7168-96dc-bfa9501575a0 = config
 [credential "https://github.com"]
 	helper = 
 	helper = !'C:\\Program Files\\GitHub CLI\\gh.exe' auth git-credential

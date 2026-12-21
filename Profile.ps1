@@ -3,7 +3,7 @@ $documentsPath = [Environment]::GetFolderPath('MyDocuments')
 
 # https://github.com/PowerShell/PowerShell/issues/15552
 # Import-Module -Name (Get-ChildItem $documentsPath\PowerShell\Modules)
-Import-Module -Name C:\Users\ruruo\git\posh-git-fork\src\posh-git.psd1
+Import-Module "C:\Users\ruruo\git\posh-git-fork\src\posh-git-fork.psd1"
 
 $env:POSH_STREAMING = 100
 oh-my-posh init pwsh --config "pure" | Invoke-Expression

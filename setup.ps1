@@ -27,7 +27,7 @@ gsudo config CacheMode Auto
 # https://github.com/microsoft/winget-cli/pull/6619
 #winget source add --name winget-extras --type Microsoft.PreIndexed.Package --arg "https://winget.tplant.com.au/cache"
 #winget install --force -h hack-nerd-font
-winget install --no-upgrade -h --accept-package-agreements --accept-source-agreements --exact office WingetPathUpdater gsudo Stacher.Stacher yt-dlp-nightly Microsoft.Coreutils StefanSundin.Superf4 ente-auth openhashtab ayugram BillStewart.SyncthingWindowsSetup LocalSend.LocalSend topgrade-rs.topgrade uv telegram lycheeverse.lychee yt-dlp.FFmpeg itch.io taiga nomacs.nomacs dupeguru file-converter openrgb google-play-games unifiedremote sandboxie-classic Mozilla.Firefox NTKERNEL.WireSockVPNClient Chocolatey.Chocolatey steam AppWork.JDownloader google-drive gog Ollama.Ollama OpenChamber.OpenChamber Google.Antigravity copilot wiztree eaapp protonvpn msedgeredirect afterburner rivatuner bcuninstaller everything shixinhuang99.Czkawka.Tauri.FFmpeg MoonshotAI.Kimi MiniMax.MiniMaxCode RamenSoftware.Windhawk ente-photos quickshare opencode-desktop Anysphere.Cursor PowerSoftware.AnyBurn shinchiro.mpv Xanashi.Icaros ZhipuAI.ZCode HermannSchinagl.LinkShellExtension parsec codex volumelock syncplay warp DeepSeek.DeepSeekHarnessDesktop Stretchly.Stretchly gh PSerban93.Achievements qBittorrent.qBittorrent vscode xp8k0hkjfrxgck 9nmqc2ssjx24 9n8g7tscl18r 9pm9dfqrdh3f xpfftq032ptphf 9p6k58ths811 9PPPSM6Q21Q6 xpfm11z0w10r7g xp8jrf5sxv03zm xpdp2qw12dfsfk xpdccppsk2xpqw xpdnx7g06blh2g 9nvjqjbdkn97 9nc73mjwhsww xpdc2rh70k22mn 9p8ltpgcbzxd 9plm9xgg6vks 9pmz94127m4g xpfm5p5kdwf0jp xp89dcgq3k6vld 9p4clt2rj1rs 9pc2t04g3v9c 9p78l5zxh06d 9PJSDV0VPK04
+winget install --no-upgrade -h --accept-package-agreements --accept-source-agreements --exact office WingetPathUpdater gsudo Stacher.Stacher yt-dlp-nightly Microsoft.Coreutils StefanSundin.Superf4 ente-auth openhashtab ayugram BillStewart.SyncthingWindowsSetup LocalSend.LocalSend topgrade-rs.topgrade uv telegram BitSum.ProcessLasso lycheeverse.lychee yt-dlp.FFmpeg itch.io taiga nomacs.nomacs dupeguru file-converter openrgb google-play-games unifiedremote sandboxie-classic Mozilla.Firefox NTKERNEL.WireSockVPNClient Chocolatey.Chocolatey steam AppWork.JDownloader google-drive OpenJS.NodeJS.LTS gog Ollama.Ollama OpenChamber.OpenChamber Google.Antigravity copilot wiztree eaapp protonvpn msedgeredirect afterburner rivatuner bcuninstaller everything shixinhuang99.Czkawka.Tauri.FFmpeg MoonshotAI.Kimi BurntSushi.ripgrep.MSVC MiniMax.MiniMaxCode RamenSoftware.Windhawk ente-photos quickshare opencode-desktop Anysphere.Cursor PowerSoftware.AnyBurn shinchiro.mpv Xanashi.Icaros ZhipuAI.ZCode HermannSchinagl.LinkShellExtension parsec codex volumelock syncplay warp DeepSeek.DeepSeekHarnessDesktop Stretchly.Stretchly gh PSerban93.Achievements qBittorrent.qBittorrent Anomaly.OpenCode Anomaly.OpenCode.Desktop vscode xp8k0hkjfrxgck 9nmqc2ssjx24 9n8g7tscl18r 9pm9dfqrdh3f xpfftq032ptphf 9p6k58ths811 9PPPSM6Q21Q6 xpfm11z0w10r7g xp8jrf5sxv03zm xpdp2qw12dfsfk xpdccppsk2xpqw xpdnx7g06blh2g 9nvjqjbdkn97 9nc73mjwhsww xpdc2rh70k22mn 9p8ltpgcbzxd 9plm9xgg6vks 9pmz94127m4g xpfm5p5kdwf0jp xp89dcgq3k6vld 9p4clt2rj1rs 9pc2t04g3v9c 9p78l5zxh06d 9PJSDV0VPK04
 
 # https://github.com/SimoneAvogadro/android-reverse-engineering-skill
 winget install --no-upgrade -h --accept-package-agreements --accept-source-agreements --exact EclipseAdoptium.Temurin.27.JDK Skylot.jadx
@@ -39,11 +39,6 @@ npx rea-agents@latest setup --all-detected --yes # TODO: still asks for a confir
 # NOTE: install silently when https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/issues/41138 is implemented
 # TODO: implement this
 winget install --no-upgrade --interactive --accept-package-agreements --accept-source-agreements --exact TorProject.TorBrowser
-
-# magpie
-winget install --no-upgrade -h --accept-package-agreements --accept-source-agreements --exact rtk-ai.rtk
-rtk init -g --opencode --auto-patch # TODO: asks about telemetry
-npm install -g billion-context
 
 # https://github.com/SpotX-Official/SpotX
 iex "& { $(iwr -useb 'https://raw.githubusercontent.com/SpotX-Official/SpotX/refs/heads/main/run.ps1') } -confirm_spoti_recomended_over -confirm_uninstall_ms_spoti -new_theme -topsearchbar -newFullscreenMode -podcasts_on -block_update_on -cache_limit 5000 -defender_exclusions_off"
@@ -64,16 +59,19 @@ gh extension install seachicken/gh-poi
 ollama pull nomic-embed-text
 
 # https://opencode.ai/product/browse
-& ([ScriptBlock]::Create((irm "https://opencode.ai/browse/install.ps1"))) --agent none
-browse install -a opencode claude claude-desktop cursor codex vscode antigravity dsh copilot grok
+& ([ScriptBlock]::Create((irm "https://opencode.ai/browse/install.ps1"))) --agent none # TODO: it's interactive
+~/.local/bin/browse install -a opencode claude claude-desktop cursor codex vscode antigravity dsh copilot grok
 
 # https://github.com/Yakap168/magpie-qwen4-qoder-cli
 # npm install -g @qwen-code/qwen-code
 # npm install -g @qwen-code/qwen-code@preview
 irm "https://qwen-code.oss-accelerate.aliyuncs.com/install.ps1" | iex # TODO: remove
 
-# https://github.com/Dicklesworthstone/destructive_command_guard
-& ([ScriptBlock]::Create((irm "https://raw.githubusercontent.com/Dicklesworthstone/destructive_command_guard/refs/heads/main/install.ps1"))) -EasyMode -Verify # TODO: errors
+# https://github.com/Dicklesworthstone/destructive_command_guard/blob/main/docs/windows.md#verified-release-installation
+. .\dcg.ps1
+winget install jedisct1.minisign # TODO: (install cosign for stronger authenticity checks)
+Install-DcgRelease -Mode Easy
+refrenv.ps1
 dcg install
 dcg install --opencode
 dcg install --agy
@@ -140,6 +138,10 @@ gsudo {
   Register-ScheduledTask -Principal (New-ScheduledTaskPrincipal -UserID "$env:USERDOMAIN\$env:USERNAME" -RunLevel Highest) -Action (New-ScheduledTaskAction -Execute (where.exe /R "$env:LOCALAPPDATA\Microsoft\WindowsApps" pwsh.exe)[0] -Argument "-WindowStyle Minimized $HOME\git\dotfiles_windows\scripts\upgrade-all.ps1") -TaskName "Upgrade everything" -Settings (New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable) -Trigger (New-ScheduledTaskTrigger -Weekly -DaysOfWeek Friday -At 12:00)
 }
 
+# Backup settings (Process Lasso, Magpie, opencode, OpenChamber) task
+Unregister-ScheduledTask -TaskName "Backup settings" -Confirm:$false
+Register-ScheduledTask -Principal (New-ScheduledTaskPrincipal -UserID "$env:USERDOMAIN\$env:USERNAME") -Action (New-ScheduledTaskAction -Execute (where.exe /R "$env:LOCALAPPDATA\Microsoft\WindowsApps" pwsh.exe)[0] -Argument "-WindowStyle Minimized $HOME\git\dotfiles_windows\scripts\backup-settings.ps1") -TaskName "Backup settings" -Settings (New-ScheduledTaskSettingsSet -StartWhenAvailable) -Trigger (New-ScheduledTaskTrigger -Weekly -DaysOfWeek Sunday -At 12:00)
+
 # https://github.com/Jorman/Scripts?tab=readme-ov-file#addqbittorrenttrackerssh
 # https://github.com/Jorman/Scripts/blob/master/AddqBittorrentTrackers/AddqBittorrentTrackers.sh.readme.md
 git clone "https://github.com/Jorman/Scripts" "$HOME/git/Jorman-Scripts"
@@ -158,8 +160,31 @@ gsudo powershell {
   Sophia -Functions "TempTask -Register"
 }
 
+# https://github.com/rtk-ai/rtk
+# TODO: asks about telemetry
+winget install --no-upgrade -h --accept-package-agreements --accept-source-agreements --exact rtk-ai.rtk
+rtk telemetry enable
+rtk init --agent kimi --auto-patch
+rtk init --global --agent antigravity --auto-patch
+rtk init --global --agent claude --auto-patch
+rtk init --global --codex --auto-patch
+rtk init --global --copilot --auto-patch
+rtk init --global --gemini --auto-patch
+rtk init --global --opencode --auto-patch
+
 # https://github.com/iHildy/opencode-synced
 opencode plugin add opencode-synced
+
+# https://github.com/mksglu/context-mode
+opencode plugin add context-mode
+
+# https://github.com/ranxianglei/billion-context
+npm install --global billion-context
+bili plugin install claude
+bili plugin install codex
+bili plugin install dsh
+bili plugin install kimi
+bili plugin install opencode --with-mcp
 
 # Sync AGENTS.md after dotfiles checkout
 .\dotfiles\sync-agents.ps1 -ToConfig
