@@ -16,7 +16,7 @@ param(
   [switch]$ToDotfiles  # ~/.config/opencode -> dotfiles
 )
 $ErrorActionPreference='Stop'
-$dotfilesAgents = Join-Path $PSScriptRoot 'AGENTS.md'
+$dotfilesAgents = Join-Path (Split-Path $PSScriptRoot -Parent) 'dotfiles\AGENTS.md'
 $configAgents   = Join-Path $env:USERPROFILE '.config\opencode\AGENTS.md'
 if(-not (Test-Path -LiteralPath $dotfilesAgents)) { Write-Error "Dotfiles AGENTS.md not found: $dotfilesAgents"; exit 1 }
 function Read-Raw([string]$Path) {

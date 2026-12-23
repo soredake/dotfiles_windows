@@ -56,16 +56,13 @@ gh extension install seachicken/gh-poi
 .\skills.ps1
 
 # Local models
+# https://github.com/Helweg/open-codebase-index/blob/main/docs/configuration.md#choosing-an-ollama-embedding-model
 ollama pull nomic-embed-text
+ollama pull qwen3-embedding:0.6b
 
 # https://opencode.ai/product/browse
 & ([ScriptBlock]::Create((irm "https://opencode.ai/browse/install.ps1"))) --agent none # TODO: it's interactive
 ~/.local/bin/browse install -a opencode claude claude-desktop cursor codex vscode antigravity dsh copilot grok
-
-# https://github.com/Yakap168/magpie-qwen4-qoder-cli
-# npm install -g @qwen-code/qwen-code
-# npm install -g @qwen-code/qwen-code@preview
-irm "https://qwen-code.oss-accelerate.aliyuncs.com/install.ps1" | iex # TODO: remove
 
 # https://github.com/Dicklesworthstone/destructive_command_guard/blob/main/docs/windows.md#verified-release-installation
 . .\dcg.ps1
@@ -177,6 +174,9 @@ opencode plugin add opencode-synced
 
 # https://github.com/mksglu/context-mode
 opencode plugin add context-mode
+
+# https://github.com/Helweg/open-codebase-index#quick-start-with-opencode
+opencode plugin add open-codebase-index
 
 # https://github.com/ranxianglei/billion-context
 npm install --global billion-context
