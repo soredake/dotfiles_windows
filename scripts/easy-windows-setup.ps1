@@ -11,7 +11,7 @@ Remove-Item -Path "$HOME\Downloads\Sophia*" -Recurse -Force
 gsudo powershell {
   iwr script.sophia.team -useb | iex
   . ~\Downloads\Sophia*\Import-TabCompletion.ps1
-  Sophia -Functions "CreateRestorePoint", "WindowsTips -Disable", "WhatsNewInWindows -Disable", "Win32LongPathsSupport -Enable", "UpdateMicrosoftProducts -Enable", "ReservedStorage -Enable", "ThumbnailCacheRemoval -Disable", "SaveRestartableApps -Enable", "Install-VCRedist", "Install-DotNetRuntimes -Runtimes NET8, NET9, NET10", "Install-HEVC", "BackgroundUWPApps -Disable", "XboxGameBar -Disable", "BingSearch -Disable", "TempTask -Register"
+  Sophia -Functions "CreateRestorePoint", "WindowsTips -Disable", "WhatsNewInWindows -Disable", "Win32LongPathsSupport -Enable", "UpdateMicrosoftProducts -Enable", "ReservedStorage -Enable", "ThumbnailCacheRemoval -Disable", "SaveRestartableApps -Enable", "Install-HEVC", "BackgroundUWPApps -Disable", "XboxGameBar -Disable", "BingSearch -Disable", "TempTask -Register"
 }
 
 # Installing software
@@ -32,5 +32,3 @@ Set-Service -Name SysMain -StartupType Disabled
 
 # Reclaim disk space from the old index
 Remove-Item "$env:ProgramData\Microsoft\Search\Data\Applications\Windows\Windows.edb" -Force
-sudo dd iflag=direct if=/dev/oracleoci/oraclevda of=/dev/null count=1
-echo "1" | sudo tee /sys/class/block/`readlink /dev/oracleoci/oraclevda | cut -d'/' -f 2`/device/rescan

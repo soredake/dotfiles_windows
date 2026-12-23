@@ -62,19 +62,6 @@
   git sparse-checkout set path/to/needed/files
   ```
 
-## Skills
-
-Three skills are mandatory on every task. Load them with the skill tool; do not
-work from memory of what they say.
-
-- **`using-agent-skills`** — load first, before any other skill. It routes the
-  task to the right skill and carries the operating behaviours that apply
-  across all of them.
-- **`git-workflow-and-versioning`** — load before the first edit. Every change
-  ends in a commit, so its commit discipline binds every task.
-- **`code-review-and-quality`** — load before the first commit and before
-  declaring any change done. Its five axes are the definition of done here.
-
 ## Foundational Directives
 - **ALWAYS** recursively search the workspace for the following files before initiating or executing any task:
   - `AGENTS.md`
