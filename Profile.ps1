@@ -1,5 +1,4 @@
-# Documents folder are moved to OneDrive
-$documentsPath = [Environment]::GetFolderPath('MyDocuments')
+﻿# Documents folder are moved to OneDrive
 
 # https://github.com/PowerShell/PowerShell/issues/15552
 # Import-Module -Name (Get-ChildItem $documentsPath\PowerShell\Modules)
@@ -47,7 +46,7 @@ function Register-ScalarRepo {
   $registeredRepos = @(git config --global --get-all scalar.repo 2>$null)
   $reconfigured = $false
 
-  # Find all '.git' directories recursively. 
+  # Find all '.git' directories recursively.
   # -Force is required to see hidden directories like .git
   Get-ChildItem -Path $resolvedPath -Directory -Recurse -Filter '.git' -Force | ForEach-Object {
     $repoRoot = $_.Parent.FullName
