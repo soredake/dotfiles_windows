@@ -71,6 +71,23 @@
 - **STRICTLY FOLLOW** all rules, guidelines, constraints, and workflows defined within these documents.
 - **EXCEPTION**: This directive is absolute and applies to every interaction *unless* the user explicitly instructs you to ignore, bypass, or override these files in a specific prompt.
 
+## Subagent Continuation (opencode #59293)
+
+The `subagent` tool's `sessionID` parameter is declared with JSON Schema `pattern: "^ses"`. Providers that decode against the schema emit the minimal match `ses`, so every continuation fails with `Subagent session not found: ses`. Spawning works; resuming by ID does not.
+
+**Resume a subagent** — take the first option that fits:
+
+1. **Fresh handoff** (always works): spawn a new subagent with a self-contained prompt carrying the prior context. Done when the new child returns the result.
+2. **API resume** (keeps the child's context): send the follow-up where the ID is plain text, so no pattern applies.
+   ```powershell
+   opencode api POST /api/session/<childID>/prompt --data '{"text":"<follow-up>"}'
+   ```
+   Inside opencode, the same call is available as `tools.opencode.session.prompt({ sessionID, text })` through the `execute` tool. Done when the response reports `delivered: true`; the child's reply arrives as a normal `<background-result>`.
+
+`Subagent session not found: ses` means the ID was truncated, not that the child is stuck — retrying the same call reproduces it. The `model` parameter is also dropped on some versions (#73344); confirm the child's model before relying on it.
+
+**Delete this section** once the installed opencode no longer sends `pattern: "^ses"` for `sessionID` (fix: #72504).
+
 ## Verification Protocol
 After any build/deploy:
 1. Run the built executable directly with `--version` to confirm it's the current build

@@ -10,7 +10,11 @@ $agents = @(
   "kilo"
   "claude-code"
 )
-$skillsByRepo = @{
+# Ordered so install order is deterministic. A plain @{} has no guaranteed
+# enumeration order, which made the winner of any name collision arbitrary.
+# Skills are only listed here when they add a capability no other listed skill
+# covers; near-duplicates are deliberately left out (see the notes per repo).
+$skillsByRepo = [ordered]@{
   "cli/cli"                 = @(
     "gh"
   )
@@ -24,7 +28,6 @@ $skillsByRepo = @{
     "figure-it-out"
     "how"
     "in-your-own-words"
-    "interrogate"
     "ketchup"
     "pr-review-canvas"
     "principle-attack-the-premise"
@@ -54,9 +57,6 @@ $skillsByRepo = @{
     "recall"
     "reframe"
     "sharpen"
-    "swarm"
-    "tdd"
-    "teach"
     "technical-writing"
     "typescript-best-practices"
     "unslop"
@@ -100,7 +100,6 @@ $skillsByRepo = @{
     "pr"
     "prototype"
     "research"
-    "tdd"
     "teach"
     "to-questionnaire"
     "to-spec"
@@ -128,7 +127,6 @@ $skillsByRepo = @{
     "security-reviewer"
     "spec-miner"
     "test-master"
-    "the-fool"
   )
 }
 
@@ -165,5 +163,22 @@ foreach ($repo in $skillsByRepo.Keys) {
       if (Test-Path $dest) { Remove-Item $dest -Recurse -Force }
       Copy-Item $source -Destination $dest -Recurse -Force
     }
+  }
+}
+
+# A skill that declares `paths:` is meant to activate on matching files. Pairing
+# that with `disable-model-invocation: true` makes it unreachable: the path scope
+# never gets a chance to fire. Drop the flag so the scope can do its job.
+foreach ($agent in $agents) {
+  $root = $agentRoots[$agent]
+  if (-not (Test-Path $root)) { continue }
+  foreach ($dir in Get-ChildItem $root -Directory) {
+    $file = Join-Path $dir.FullName 'SKILL.md'
+    if (-not (Test-Path $file)) { continue }
+    $text = Get-Content $file -Raw
+    if ($text -notmatch '(?m)^paths:' -or $text -notmatch '(?m)^disable-model-invocation:\s*true') { continue }
+    $text = $text -replace '(?m)^disable-model-invocation:\s*true\r?\n', ''
+    Set-Content $file $text -NoNewline
+    Write-Host "Enabled path-scoped skill '$($dir.Name)' for $agent" -ForegroundColor Yellow
   }
 }

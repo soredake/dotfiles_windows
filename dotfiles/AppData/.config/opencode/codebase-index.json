@@ -1,0 +1,7 @@
+{
+  "embeddingProvider": "ollama",
+  "embeddingModel": "qwen3-embedding:0.6b",
+  "scope": "project",
+  "autoIndex": true,
+  "routingGraphHandoffHints": true
+}

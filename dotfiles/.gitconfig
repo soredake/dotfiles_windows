@@ -20,6 +20,7 @@
 	editor = code --new-window --wait
 	fsmonitor = true
 	untrackedCache = true
+	longpaths = true
 [feature]
 	manyFiles = true
 	experimental = true
