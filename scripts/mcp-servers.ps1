@@ -21,23 +21,23 @@ $downloads = @(
 
 foreach ($item in $downloads) {
   Write-Host "`nProcessing: $($item.Name)" -ForegroundColor Cyan
-   
+
   try {
     # 1. Check for 404 (HEAD request)
     $response = Invoke-WebRequest -Uri $item.Url -Method Head -UseBasicParsing -ErrorAction Stop
     if ($response.StatusCode -ne 200) { throw "Response status: $($response.StatusCode)" }
-       
+
     # 2. Download
     Write-Host "  -> Downloading..." -ForegroundColor Yellow
     Invoke-WebRequest -Uri $item.Url -OutFile $item.ZipFile -UseBasicParsing
-       
+
     # 3. Temporary extraction (to avoid double-nested folders)
     $tempExtractDir = Join-Path $env:TEMP "temp_extract_$($item.Name)"
     if (Test-Path $tempExtractDir) { Remove-Item -Path $tempExtractDir -Recurse -Force }
     New-Item -ItemType Directory -Path $tempExtractDir | Out-Null
-       
+
     Expand-Archive -Path $item.ZipFile -DestinationPath $tempExtractDir -Force
-       
+
     # 4. Smart move: if the temp folder contains only one folder with the same name, "lift" its contents up
     $nestedDir = Join-Path $tempExtractDir $item.Name
     if (Test-Path $nestedDir) {
@@ -50,11 +50,11 @@ foreach ($item in $downloads) {
       if (-Not (Test-Path $item.TargetDir)) { New-Item -ItemType Directory -Path $item.TargetDir | Out-Null }
       Get-ChildItem -Path $tempExtractDir -Force | Move-Item -Destination $item.TargetDir -Force
     }
-       
+
     # 5. Cleanup
     Remove-Item -Path $tempExtractDir -Recurse -Force
     Remove-Item -Path $item.ZipFile -Force
-       
+
     Write-Host "  -> Done! Files are located in: $($item.TargetDir)" -ForegroundColor Green
   }
   catch {

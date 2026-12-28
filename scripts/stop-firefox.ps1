@@ -43,7 +43,7 @@ $remaining = Get-Process -Name $processName -ErrorAction SilentlyContinue
 if ($remaining) {
     Write-Host "Firefox did not stop gracefully within $timeoutSeconds seconds. Force killing process tree..." -ForegroundColor Yellow
     taskkill /F /IM "${processName}.exe" /T 2>&1 | Out-Null
-    
+
     # Brief pause to verify
     Start-Sleep -Seconds 2
     $finalCheck = Get-Process -Name $processName -ErrorAction SilentlyContinue

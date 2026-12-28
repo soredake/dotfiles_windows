@@ -1,5 +1,5 @@
 
-<# 
+<#
 .SYNOPSIS
   Sync AGENTS.md between dotfiles and opencode-synced config.
 .DESCRIPTION

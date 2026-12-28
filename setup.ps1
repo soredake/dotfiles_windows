@@ -190,5 +190,5 @@ bili plugin install opencode --with-mcp
 # Sync AGENTS.md after dotfiles checkout
 .\dotfiles\sync-agents.ps1 -ToConfig
 
-# 
+#
 gh auth setup-git
