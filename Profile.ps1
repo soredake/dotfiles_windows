@@ -1,4 +1,5 @@
 ﻿# Documents folder are moved to OneDrive
+# $documentsPath = [Environment]::GetFolderPath('MyDocuments')
 
 # https://github.com/PowerShell/PowerShell/issues/15552
 # Import-Module -Name (Get-ChildItem $documentsPath\PowerShell\Modules)

@@ -38,7 +38,6 @@
 	repo = C:/Users/ruruo/git/Jorman-Scripts
 	repo = C:/Users/ruruo/git/Vortex_Fallout76
 	repo = C:/Users/ruruo/git/bookmarks-organizer-fork
-	repo = C:/Users/ruruo/git/decluttarr
 	repo = C:/Users/ruruo/git/dotfiles_oracle
 	repo = C:/Users/ruruo/git/dotfiles_termux
 	repo = C:/Users/ruruo/git/dotfiles_windows
@@ -47,20 +46,16 @@
 	repo = C:/Users/ruruo/git/mpv2winget
 	repo = C:/Users/ruruo/git/old
 	repo = C:/Users/ruruo/git/qBittorrent
-	repo = C:/Users/ruruo/git/revanced-patched-apks
 	repo = C:/Users/ruruo/git/syncplay
 	repo = C:/Users/ruruo/git/syncthingtray
 	repo = C:/Users/ruruo/git/torokoshka-scoop
 	repo = C:/Users/ruruo/git/trakt-scrobbler
 	repo = C:/Users/ruruo/git/mpv
-	repo = C:/Users/ruruo/git/posh-git
 	repo = C:/Users/ruruo/git/winget-pkgs
-	repo = C:/Users/ruruo/Projects/Default/winget-pkgs-fresh
 [maintenance]
 	repo = C:/Users/ruruo/git/Jorman-Scripts
 	repo = C:/Users/ruruo/git/Vortex_Fallout76
 	repo = C:/Users/ruruo/git/bookmarks-organizer-fork
-	repo = C:/Users/ruruo/git/decluttarr
 	repo = C:/Users/ruruo/git/dotfiles_oracle
 	repo = C:/Users/ruruo/git/dotfiles_termux
 	repo = C:/Users/ruruo/git/dotfiles_windows
@@ -69,15 +64,12 @@
 	repo = C:/Users/ruruo/git/mpv2winget
 	repo = C:/Users/ruruo/git/old
 	repo = C:/Users/ruruo/git/qBittorrent
-	repo = C:/Users/ruruo/git/revanced-patched-apks
 	repo = C:/Users/ruruo/git/syncplay
 	repo = C:/Users/ruruo/git/syncthingtray
 	repo = C:/Users/ruruo/git/torokoshka-scoop
 	repo = C:/Users/ruruo/git/trakt-scrobbler
 	repo = C:/Users/ruruo/git/mpv
-	repo = C:/Users/ruruo/git/posh-git
 	repo = C:/Users/ruruo/git/winget-pkgs
-	repo = C:/Users/ruruo/Projects/Default/winget-pkgs-fresh
 [alias]
 	co = checkout
 	test-01a284b8-3e0c-7a15-9616-487c166a7067 = config

@@ -106,3 +106,76 @@ Describe 'scripts/sync-agents.ps1' {
     $LASTEXITCODE | Should -Be 0
   }
 }
+
+Describe 'scripts/backup-settings.ps1 Scoop sources' {
+  BeforeAll {
+    function Write-AppWarn { }
+    function Write-AppHost { }
+
+    $tokens = $null
+    $errors = $null
+    $ast = [System.Management.Automation.Language.Parser]::ParseFile(
+      (Join-Path $script:RepoRoot 'scripts\backup-settings.ps1'), [ref]$tokens, [ref]$errors
+    )
+    foreach ($name in 'Resolve-ScoopApp', 'Add-ScoopSource') {
+      $fn = $ast.FindAll({
+        param($node)
+        $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq $name
+      }, $true) | Select-Object -First 1
+      Invoke-Expression $fn.Extent.Text
+    }
+  }
+
+  BeforeEach {
+    $script:ScoopRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("scoop-test-" + [guid]::NewGuid())
+    New-Item -ItemType Directory -Path (Join-Path $script:ScoopRoot 'apps\demo-app\current') -Force | Out-Null
+    New-Item -ItemType Directory -Path (Join-Path $script:ScoopRoot 'persist\demo-app\data') -Force | Out-Null
+    Set-Content -LiteralPath (Join-Path $script:ScoopRoot 'apps\demo-app\current\demo.exe') -Value ''
+    $script:OriginalScoop = $env:SCOOP
+    $env:SCOOP = $script:ScoopRoot
+  }
+
+  AfterEach {
+    $env:SCOOP = $script:OriginalScoop
+    Remove-Item -Path $script:ScoopRoot -Recurse -Force -ErrorAction SilentlyContinue
+  }
+
+  It 'resolves persist and current directories from a Scoop app pattern' {
+    $resolved = Resolve-ScoopApp -Pattern 'demo-*'
+    $resolved.Name | Should -Be 'demo-app'
+    $resolved.PersistDir | Should -Be (Join-Path $script:ScoopRoot 'persist\demo-app')
+    $resolved.CurrentDir | Should -Be (Join-Path $script:ScoopRoot 'apps\demo-app\current')
+  }
+
+  It 'adds the persist subpath as a source and the current exe as a fallback' {
+    $app = @{
+      Name        = 'demo'
+      Processes   = @('demo')
+      MainProcess = 'demo.exe'
+      Scoop       = @{ App = 'demo-app'; Subpath = 'data'; ExcludeDirs = @('cache') }
+      Sources     = @(@{ Path = 'C:\config'; Dest = 'config' })
+    }
+    Add-ScoopSource $app
+
+    $app.Sources.Count | Should -Be 2
+    $app.Sources[0].Path | Should -Be (Join-Path $script:ScoopRoot 'persist\demo-app\data')
+    $app.Sources[0].Dest | Should -Be 'persist'
+    $app.Sources[0].ExcludeDirs | Should -Be @('cache')
+    $app.Sources[1].Dest | Should -Be 'config'
+    $app.FallbackExes | Should -Be @((Join-Path $script:ScoopRoot 'apps\demo-app\current\demo.exe'))
+  }
+
+  It 'leaves sources untouched when the Scoop app is missing' {
+    $app = @{
+      Name        = 'demo'
+      Processes   = @('demo')
+      MainProcess = 'demo.exe'
+      Scoop       = @{ App = 'missing-app' }
+      Sources     = @(@{ Path = 'C:\config'; Dest = 'config' })
+    }
+    Add-ScoopSource $app
+
+    $app.Sources.Count | Should -Be 1
+    $app.FallbackExes | Should -BeNullOrEmpty
+  }
+}

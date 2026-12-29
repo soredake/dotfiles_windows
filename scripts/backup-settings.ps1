@@ -38,6 +38,15 @@
                         ExcludeDirs   Directory names excluded at any depth.
                         ExcludeFiles  File patterns excluded at any depth.
                         Files         Optional: copy only these files from Path.
+      Scoop           Back up a Scoop-installed app. Nested table:
+                        App           Scoop app name or wildcard (e.g. 'magpie-ai-latest').
+                        Subpath       Optional folder inside the persist directory.
+                        Dest          Archive folder. Default: 'persist'.
+                        ExcludeDirs   Directory names excluded at any depth.
+                        ExcludeFiles  File patterns excluded at any depth.
+                      The persist directory (<scoop>\persist\<app>) is added as a
+                      source and <scoop>\apps\<app>\current\<MainProcess> as a
+                      restart fallback exe.
 
     Graceful stop means: CloseMainWindow, then taskkill without /F, wait up to
     -StopTimeoutSeconds. Tray/console apps often ignore both, so after the timeout
@@ -47,6 +56,9 @@
 
     The archives contain secrets (logins.json, API keys in opencode.json, ...).
     They are not encrypted; store them somewhere safe.
+
+    Retention: after each successful archive, only the newest -KeepBackups
+    archives for that app are kept; older ones are deleted.
 
 .PARAMETER BackupDir
     Destination folder. Default: "$HOME\Мій диск\backups".
@@ -61,6 +73,9 @@
     Proceed even when this script appears to run inside one of the apps
     (stopping it would kill the session the script was launched from).
 
+.PARAMETER KeepBackups
+    How many archives to keep per app. Older ones are deleted. Default: 3.
+
 .EXAMPLE
     pwsh -File scripts\backup-settings.ps1
 .EXAMPLE
@@ -73,7 +88,8 @@ param(
     [string]$BackupDir = "$HOME\Мій диск\backups",
     [int]$StopTimeoutSeconds = 15,
     [switch]$DryRun,
-    [switch]$Force
+    [switch]$Force,
+    [int]$KeepBackups = 3
 )
 
 $ErrorActionPreference = 'Stop'
@@ -87,26 +103,6 @@ $failures = @()
 
 # ---------------------------------------------------------------- app table
 # Stop order = table order. Restart runs in reverse.
-
-# Magpie (AI) is a Scoop app; its settings live in scoop persist\<app>\data,
-# junctioned as current\data. Derive it from the installed exe when present.
-$magpiePersistData = $null
-$magpieExeFound = Get-ChildItem -Path "$HOME\scoop\apps\magpie*\current\magpie.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
-if ($magpieExeFound -and $magpieExeFound.FullName -match '^(.*\\scoop)\\apps\\([^\\]+)\\current\\magpie\.exe$') {
-    $magpiePersistData = Join-Path $Matches[1] "persist\$($Matches[2])\data"
-} elseif (Test-Path -LiteralPath "$HOME\scoop\persist\magpie-ai-latest\data") {
-    $magpiePersistData = "$HOME\scoop\persist\magpie-ai-latest\data"
-}
-$magpieSources = @()
-if ($magpiePersistData) {
-    $magpieSources += @{
-        Path         = $magpiePersistData
-        Dest         = 'persist-data'
-        ExcludeDirs  = @('cache', 'logs', 'backups', 'auto-backups', 'RegistryBackups', 'webview2', 'plugin-work')
-        ExcludeFiles = @('*.lock', '*.run', 'pypi_index.json', 'steam_applist.json', 'usage.jsonl')
-    }
-}
-$magpieSources += @{ Path = "$HOME\.config\magpie"; Dest = 'config'; ExcludeFiles = @('*.lock') }
 
 $apps = @(
     @{
@@ -136,12 +132,20 @@ $apps = @(
         )
     },
     @{
-        Name         = 'magpie'
-        Label        = 'Magpie'
-        Processes    = @('magpie', 'magpie-bun')
-        MainProcess  = 'magpie.exe'
-        FallbackExes = @("$HOME\scoop\apps\magpie-ai-latest\current\magpie.exe")
-        Sources      = $magpieSources
+        Name        = 'magpie'
+        Label       = 'Magpie'
+        Processes   = @('magpie', 'magpie-bun')
+        MainProcess = 'magpie.exe'
+        Scoop       = @{
+            App          = 'magpie-ai-latest'
+            Subpath      = 'data'
+            Dest         = 'persist-data'
+            ExcludeDirs  = @('cache', 'logs', 'backups', 'auto-backups', 'RegistryBackups', 'webview2', 'plugin-work')
+            ExcludeFiles = @('*.lock', '*.run', 'pypi_index.json', 'steam_applist.json', 'usage.jsonl')
+        }
+        Sources     = @(
+            @{ Path = "$HOME\.config\magpie"; Dest = 'config'; ExcludeFiles = @('*.lock') }
+        )
     },
     @{
         Name        = 'processlasso'
@@ -193,6 +197,53 @@ function Resolve-FallbackExe([string[]]$Candidates) {
         if ($candidate -and (Test-Path -LiteralPath $candidate)) { return $candidate }
     }
     return $null
+}
+
+function Resolve-ScoopApp([string]$Pattern) {
+    $scoopRoot = if ($env:SCOOP) { $env:SCOOP } else { Join-Path $HOME 'scoop' }
+    $appDir = Get-ChildItem -LiteralPath (Join-Path $scoopRoot 'apps') -Directory -Filter $Pattern -ErrorAction SilentlyContinue |
+        Sort-Object Name | Select-Object -First 1
+    if (-not $appDir) { return $null }
+    $currentDir = Join-Path $appDir.FullName 'current'
+    $persistDir = Join-Path (Join-Path $scoopRoot 'persist') $appDir.Name
+    [pscustomobject]@{
+        Name       = $appDir.Name
+        CurrentDir = if (Test-Path -LiteralPath $currentDir) { $currentDir } else { $null }
+        PersistDir = if (Test-Path -LiteralPath $persistDir) { $persistDir } else { $null }
+    }
+}
+
+function Add-ScoopSource($App) {
+    $scoop = $App.Scoop
+    $resolved = Resolve-ScoopApp -Pattern $scoop.App
+    if (-not $resolved) {
+        Write-AppWarn $App.Name 'scoop' "Scoop app '$($scoop.App)' not found, skipping persist backup."
+        return
+    }
+    if ($resolved.PersistDir) {
+        $persistPath = if ($scoop.Subpath) { Join-Path $resolved.PersistDir $scoop.Subpath } else { $resolved.PersistDir }
+        if (Test-Path -LiteralPath $persistPath) {
+            $source = @{
+                Path = $persistPath
+                Dest = if ($scoop.Dest) { $scoop.Dest } else { 'persist' }
+            }
+            if ($scoop.ExcludeDirs) { $source.ExcludeDirs = $scoop.ExcludeDirs }
+            if ($scoop.ExcludeFiles) { $source.ExcludeFiles = $scoop.ExcludeFiles }
+            $App.Sources = @($source) + @($App.Sources | Where-Object { $_ })
+        } else {
+            Write-AppWarn $App.Name 'scoop' "persist path not found: $persistPath"
+        }
+    } else {
+        Write-AppWarn $App.Name 'scoop' "no persist folder for Scoop app '$($resolved.Name)'."
+    }
+    if ($resolved.CurrentDir) {
+        $mainProcess = if ($App.MainProcess) { $App.MainProcess } else { "$($App.Processes[0]).exe" }
+        $exe = Join-Path $resolved.CurrentDir $mainProcess
+        $fallbacks = @($App.FallbackExes | Where-Object { $_ })
+        if ((Test-Path -LiteralPath $exe) -and ($fallbacks -notcontains $exe)) {
+            $App.FallbackExes = @($exe) + $fallbacks
+        }
+    }
 }
 
 function Stop-Gracefully {
@@ -263,6 +314,30 @@ function Copy-SettingsDir($App, [string]$Source, [string]$Destination, [string[]
     }
 }
 
+function Remove-OldBackup {
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseShouldProcessForStateChangingFunctions', '', Justification = 'Internal helper; retention pruning is part of the backup run.')]
+    param($App, [string]$CurrentArchive, [int]$Keep)
+    if (-not (Test-Path -LiteralPath $BackupDir)) { return }
+    $archives = @(Get-ChildItem -LiteralPath $BackupDir -Filter "$($App.Name)-*.7z" -File -ErrorAction SilentlyContinue |
+        Sort-Object LastWriteTime -Descending)
+    $currentName = Split-Path $CurrentArchive -Leaf
+    $toKeep = [System.Collections.Generic.HashSet[string]]::new()
+    [void]$toKeep.Add($currentName)
+    foreach ($archive in $archives) {
+        if ($toKeep.Count -ge [math]::Max($Keep, 1)) { break }
+        [void]$toKeep.Add($archive.Name)
+    }
+    foreach ($archive in $archives) {
+        if ($toKeep.Contains($archive.Name)) { continue }
+        try {
+            Remove-Item -LiteralPath $archive.FullName -Force -ErrorAction Stop
+            Write-AppHost $App.Name 'prune' "removed old archive $($archive.Name)"
+        } catch {
+            Write-AppWarn $App.Name 'prune' "could not remove $($archive.Name): $($_.Exception.Message)"
+        }
+    }
+}
+
 function Copy-SettingsFile($App, [string]$SourceDir, [string]$Destination, [string[]]$Files) {
     foreach ($file in $Files) {
         $source = Join-Path $SourceDir $file
@@ -274,6 +349,12 @@ function Copy-SettingsFile($App, [string]$SourceDir, [string]$Destination, [stri
             Write-AppWarn $App.Name 'stage' "skipping missing file: $source"
         }
     }
+}
+
+# ---------------------------------------------------------------- scoop persist sources
+
+foreach ($app in $apps) {
+    if ($app.Scoop) { Add-ScoopSource $app }
 }
 
 # ---------------------------------------------------------------- snapshot (before stopping anything)
@@ -412,6 +493,7 @@ try {
             $sizeMb = [math]::Round((Get-Item -LiteralPath $app.ArchivePath).Length / 1MB, 2)
             Write-AppHost $app.Name 'archive' "done: $($app.ArchivePath) ($sizeMb MB)"
             Remove-Item -LiteralPath $appStaging -Recurse -Force -ErrorAction SilentlyContinue
+            Remove-OldBackup $app $app.ArchivePath $KeepBackups
         } catch {
             Add-Failure $app.Name 'archive' $_.Exception.Message
         }
