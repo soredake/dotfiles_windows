@@ -63,6 +63,8 @@ $packages = @(
   'quickshare'
   'opencode-desktop'
   'Anysphere.Cursor'
+  'Anthropic.ClaudeCode' # Claude Code
+  'KiloCode.Kilo' # Kilo
   'PowerSoftware.AnyBurn'
   'shinchiro.mpv'
   'Xanashi.Icaros'
@@ -76,6 +78,7 @@ $packages = @(
   'DeepSeek.DeepSeekHarnessDesktop'
   'Stretchly.Stretchly'
   'gh'
+  'Tencent.WorkBuddy.Global'
   'PSerban93.Achievements'
   'qBittorrent.qBittorrent'
   'Anomaly.OpenCode'

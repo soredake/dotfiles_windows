@@ -63,7 +63,7 @@ ollama pull qwen3-embedding:0.6b
 
 # https://github.com/Dicklesworthstone/destructive_command_guard/blob/main/docs/windows.md#verified-release-installation
 . .\dcg.ps1
-winget install jedisct1.minisign # TODO: (install cosign for stronger authenticity checks)
+winget install jedisct1.minisign
 Install-DcgRelease -Mode Easy
 refrenv.ps1
 dcg install
